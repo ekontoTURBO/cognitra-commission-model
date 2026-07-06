@@ -3,104 +3,139 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cognitra — model prowizji</title>
+<title>Cognitra — ile zarobisz, polecając stronę</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FAFAF7; --surface:#FFFFFF; --ink:#1A1A16; --ink-soft:#6C6C63;
-  --hair:#E7E6DF; --hair-strong:#D6D5CD;
-  --gain:#0E8A5F; --gain-soft:#E6F3EC;
-  --agency:#8A8A80;
-  --track:#EAE9E2; --fill:#0E8A5F;
-  --shadow:0 1px 2px rgba(20,20,16,.04),0 8px 30px rgba(20,20,16,.05);
+  color-scheme: light dark;
+  --bg:oklch(0.94 0.010 35);
+  --surface:oklch(0.975 0.008 35);
+  --surface-2:oklch(0.90 0.012 35);
+  --ink:oklch(0.26 0.014 35);
+  --ink-soft:oklch(0.42 0.012 35);
+  --muted:oklch(0.50 0.010 35);
+  --accent:oklch(0.56 0.15 35);
+  --accent-soft:oklch(0.90 0.05 35);
+  --track:oklch(0.86 0.012 35);
+  --shadow-d:oklch(0.26 0.014 35 / 0.18);
+  --shadow-l:oklch(1 0 0 / 0.75);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#131311; --surface:#1B1B18; --ink:#F1F1EA; --ink-soft:#9C9C92;
-    --hair:#2B2B26; --hair-strong:#3A3A33;
-    --gain:#3ECB93; --gain-soft:#16271F;
-    --agency:#8E8E84;
-    --track:#26261F; --fill:#3ECB93;
-    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 30px rgba(0,0,0,.35);
+    --bg:oklch(0.23 0.012 35);
+    --surface:oklch(0.285 0.014 35);
+    --surface-2:oklch(0.195 0.012 35);
+    --ink:oklch(0.95 0.008 35);
+    --ink-soft:oklch(0.72 0.012 35);
+    --muted:oklch(0.66 0.012 35);
+    --accent:oklch(0.74 0.13 40);
+    --accent-soft:oklch(0.34 0.06 40);
+    --track:oklch(0.38 0.014 35);
+    --shadow-d:oklch(0 0 0 / 0.5);
+    --shadow-l:oklch(1 0 0 / 0.05);
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
   background:var(--bg);color:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-family:'Manrope',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   line-height:1.6;font-size:16px;
   -webkit-font-smoothing:antialiased;
   padding:clamp(20px,5vw,64px) clamp(18px,5vw,24px) 48px;
 }
-.wrap{max-width:720px;margin:0 auto}
-.eyebrow{font-family:"Space Grotesk",sans-serif;font-size:13px;letter-spacing:.06em;color:var(--gain);font-weight:500;margin-bottom:10px}
-h1{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:clamp(28px,6vw,40px);line-height:1.1;letter-spacing:-.01em}
-.lede{color:var(--ink-soft);font-size:clamp(15px,2.4vw,17px);margin-top:14px;max-width:56ch}
+.wrap{max-width:720px;margin:0 auto;animation:rise .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.wrap{animation:none}}
 
-.card{background:var(--surface);border:1px solid var(--hair);border-radius:18px;box-shadow:var(--shadow);
-  padding:clamp(20px,4vw,32px);margin-top:32px}
+.brandmark{font-weight:600;font-size:14px;color:var(--ink-soft);letter-spacing:.01em;display:inline-block;margin-bottom:18px}
+h1{font-weight:700;font-size:clamp(28px,6vw,44px);line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+.lede{color:var(--ink-soft);font-size:clamp(15px,2.4vw,17px);margin-top:14px;max-width:60ch;text-wrap:pretty}
 
-.ctl-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
-.ctl-label span:first-child{font-size:14px;color:var(--ink-soft)}
-.price{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border-radius:28px;
+  box-shadow:16px 16px 32px var(--shadow-d),-12px -12px 28px var(--shadow-l);
+  padding:clamp(22px,4vw,34px);margin-top:32px}
 
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:26px;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:var(--track)}
-input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:var(--track)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;border-radius:50%;
-  background:var(--surface);border:2px solid var(--fill);margin-top:-8px;box-shadow:0 1px 4px rgba(20,20,16,.18);transition:transform .12s ease}
-input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--surface);border:2px solid var(--fill);box-shadow:0 1px 4px rgba(20,20,16,.18)}
-input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+.ctl-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:16px}
+.ctl-label span:first-child{font-size:14px;font-weight:500;color:var(--ink-soft)}
+.price{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:20px;font-variant-numeric:tabular-nums}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:14px;border-radius:999px;background:var(--surface-2);
+  box-shadow:inset 3px 3px 7px var(--shadow-d),inset -3px -3px 7px var(--shadow-l)}
+input[type=range]::-moz-range-track{height:14px;border-radius:999px;background:var(--surface-2);
+  box-shadow:inset 3px 3px 7px var(--shadow-d),inset -3px -3px 7px var(--shadow-l)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:28px;height:28px;border-radius:50%;
+  background:var(--surface);border:3px solid var(--accent);margin-top:-7px;
+  box-shadow:4px 4px 10px var(--shadow-d),-3px -3px 8px var(--shadow-l);
+  transition:transform .18s cubic-bezier(.16,1,.3,1)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:var(--surface);border:3px solid var(--accent);
+  box-shadow:4px 4px 10px var(--shadow-d),-3px -3px 8px var(--shadow-l)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
 input[type=range]:focus-visible{outline:none}
-input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px var(--gain-soft)}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px var(--accent-soft),4px 4px 10px var(--shadow-d)}
 
-.hero{margin-top:28px;padding-top:26px;border-top:1px solid var(--hair)}
-.hero-label{font-size:14px;color:var(--ink-soft);margin-bottom:6px}
-.hero-num{font-family:"JetBrains Mono",monospace;font-weight:500;color:var(--gain);
+.hero{margin-top:28px;padding-top:26px;border-top:1px solid var(--track)}
+.hero-label{font-size:14px;font-weight:500;color:var(--ink-soft);margin-bottom:6px}
+.hero-num{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--accent);
   font-size:clamp(48px,13vw,80px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
-.stat{background:var(--bg);border-radius:12px;padding:14px 16px}
+.stat{background:var(--surface-2);border-radius:16px;padding:14px 16px;
+  box-shadow:inset 3px 3px 8px var(--shadow-d),inset -3px -3px 8px var(--shadow-l)}
 .stat .k{font-size:13px;color:var(--ink-soft);margin-bottom:4px}
-.stat .v{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:22px;font-variant-numeric:tabular-nums}
-.stat.agency .v{color:var(--agency)}
+.stat .v{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:22px;font-variant-numeric:tabular-nums}
+.stat.agency .v{color:var(--muted)}
 
 .hint{margin-top:20px;font-size:13px;color:var(--ink-soft);display:flex;gap:8px;align-items:flex-start}
-.hint b{color:var(--ink);font-weight:500}
+.hint b{color:var(--ink);font-weight:600}
 
-.section-h{font-family:"Space Grotesk",sans-serif;font-weight:500;font-size:16px;margin:40px 0 4px}
+.section-h{font-weight:600;font-size:16px;margin:40px 0 4px}
 .section-sub{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
-.chart-box{position:relative;width:100%;height:300px}
+.chart-box{position:relative;width:100%;height:300px;background:var(--surface-2);border-radius:22px;padding:14px;
+  box-shadow:inset 5px 5px 12px var(--shadow-d),inset -5px -5px 12px var(--shadow-l)}
 
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.chip{border:1px solid var(--hair-strong);border-radius:99px;padding:7px 14px;font-size:13px;color:var(--ink-soft)}
-.chip b{color:var(--ink);font-weight:500;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.chip{appearance:none;border:none;cursor:pointer;font-family:inherit;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface);color:var(--ink-soft);font-weight:500;font-size:14px;
+  padding:10px 18px;border-radius:18px;
+  box-shadow:6px 6px 14px var(--shadow-d),-6px -6px 14px var(--shadow-l);
+  transition:transform .18s cubic-bezier(.16,1,.3,1),box-shadow .18s cubic-bezier(.16,1,.3,1),color .18s ease}
+.chip b{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.chip:hover{transform:translateY(-2px)}
+.chip:active{transform:translateY(1px)}
+.chip:active,.chip.is-active{
+  box-shadow:inset 4px 4px 10px var(--shadow-d),inset -4px -4px 10px var(--shadow-l);
+  color:var(--ink)}
+.chip.is-active b{color:var(--accent)}
+.chip:focus-visible{outline:none;box-shadow:0 0 0 4px var(--accent-soft),6px 6px 14px var(--shadow-d),-6px -6px 14px var(--shadow-l)}
 
-.formula{margin-top:24px;background:var(--bg);border:1px solid var(--hair);border-radius:12px;padding:16px 18px;
-  font-family:"JetBrains Mono",monospace;font-size:13px;line-height:2;color:var(--ink-soft);overflow-x:auto}
-.formula .op{color:var(--gain)}
+.formula{margin-top:24px;background:var(--surface-2);border-radius:16px;padding:18px 20px;
+  font-family:'JetBrains Mono',monospace;font-size:13px;line-height:2;color:var(--ink-soft);overflow-x:auto;
+  box-shadow:inset 4px 4px 10px var(--shadow-d),inset -4px -4px 10px var(--shadow-l)}
+.formula .op{color:var(--accent)}
 
 footer{margin-top:40px;font-size:12px;color:var(--ink-soft);text-align:center}
 
 @media (max-width:440px){.stats{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <p class="eyebrow">Cognitra</p>
-  <h1>Model prowizji</h1>
-  <p class="lede">Podstaw cenę netto dla klienta i zobacz swoją prowizję. Stawka trzyma 50% do 2 000 zł, a potem łagodnie schodzi do 29% przy 10 000 zł — bez skoków, im wyższa sprzedaż, tym więcej.</p>
+  <span class="brandmark">Cognitra</span>
+  <h1>Ile zarobisz, polecając komuś stronę?</h1>
+  <p class="lede">Znasz kogoś, kto szuka strony internetowej? Podaj cenę, jaką byście ustalili, a zobaczysz dokładnie, ile z niej trafi do Ciebie. Stawka zaczyna się od 50% przy niższych kwotach i łagodnie maleje do 29% przy 10 000 zł — im większa sprzedaż, tym wyższa prowizja, bez progów i niespodzianek.</p>
 
   <div class="card">
     <div class="ctl-label">
-      <span>Cena netto dla klienta</span>
+      <span>Cena ustalona z klientem</span>
       <span class="price" id="cv">5 000 zł</span>
     </div>
-    <input type="range" id="c" min="800" max="10000" step="100" value="5000" aria-label="Cena netto dla klienta">
+    <input type="range" id="c" min="800" max="10000" step="100" value="5000" aria-label="Cena ustalona z klientem">
 
     <div class="hero">
       <div class="hero-label">Twoja prowizja</div>
@@ -113,24 +148,24 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-soft);text-align:center}
         <div class="v" id="pct">37,2%</div>
       </div>
       <div class="stat agency">
-        <div class="k">Zostaje w agencji</div>
+        <div class="k">Zostaje w Cognitrze</div>
         <div class="v" id="er">3 140 zł</div>
       </div>
     </div>
 
-    <p class="hint"><b>Koniec na 10 000 zł.</b>&nbsp;Powyżej tej kwoty stawkę ustalamy indywidualnie przy konkretnym dealu.</p>
+    <p class="hint"><b>Skala kończy się na 10 000 zł.</b>&nbsp;Powyżej tej kwoty stawkę ustalamy indywidualnie, przy konkretnej ofercie.</p>
   </div>
 
   <h2 class="section-h">Prowizja w zależności od ceny</h2>
-  <p class="section-sub">Punkty kontrolne: 2 000 (50%), 3 000 (45%) i 10 000 zł (29%).</p>
+  <p class="section-sub">Punkty kontrolne: 2 000 zł (50%), 3 000 zł (45%) i 10 000 zł (29%) — kliknij przycisk, żeby ustawić suwak.</p>
   <div class="chart-box">
-    <canvas id="ch" role="img" aria-label="Wygięta rosnąca krzywa prowizji od zera do 2900 zł przy cenie 10000 zł, przy stawce spadającej z 50 przez 45 do 29 procent"></canvas>
+    <canvas id="ch" role="img" aria-label="Rosnąca krzywa prowizji, od zera do 2900 zł przy cenie 10 000 zł. Stawka procentowa spada z 50% przez 45% do 29%, ale kwota prowizji cały czas rośnie wraz z ceną."></canvas>
   </div>
 
-  <div class="chips">
-    <span class="chip">do 2 000 zł — <b>50%</b></span>
-    <span class="chip">3 000 zł — <b>45%</b></span>
-    <span class="chip">10 000 zł — <b>29%</b></span>
+  <div class="chips" role="group" aria-label="Szybkie ustawienia ceny">
+    <button type="button" class="chip" data-value="2000">2 000 zł <b>50%</b></button>
+    <button type="button" class="chip" data-value="3000">3 000 zł <b>45%</b></button>
+    <button type="button" class="chip" data-value="10000">10 000 zł <b>29%</b></button>
   </div>
 
   <div class="formula">
@@ -138,7 +173,7 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-soft);text-align:center}
     P(C) <span class="op">=</span> C <span class="op">·</span> ( 0,29 <span class="op">+</span> 0,21 <span class="op">·</span> ((10000 − C) / 8000)² )&nbsp;&nbsp;dla 2 000 &lt; C ≤ 10 000
   </div>
 
-  <footer>Wartości poglądowe, netto. Kwota główna = sekcja 1 + 2 cennika.</footer>
+  <footer>Wartości poglądowe, kwoty netto.</footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -156,14 +191,14 @@ const marks = [{ x: 2000, y: 1000 }, { x: 3000, y: P(3000) }, { x: 10000, y: 290
 
 let chart;
 function buildChart() {
-  const gain = css('--gain'), hair = css('--hair'), soft = css('--ink-soft'), agency = css('--agency');
+  const accent = css('--accent'), track = css('--track'), soft = css('--ink-soft'), muted = css('--muted');
   chart = new Chart(document.getElementById('ch'), {
     type: 'line',
     data: { datasets: [
-      { data: curve, borderColor: gain, borderWidth: 2.5, pointRadius: 0, tension: 0, order: 3,
-        fill: true, backgroundColor: css('--gain-soft') },
-      { data: marks, borderColor: agency, backgroundColor: agency, showLine: false, pointRadius: 4, order: 2 },
-      { data: [{ x: 5000, y: P(5000) }], borderColor: gain, backgroundColor: css('--surface'),
+      { data: curve, borderColor: accent, borderWidth: 2.5, pointRadius: 0, tension: 0, order: 3,
+        fill: true, backgroundColor: css('--accent-soft') },
+      { data: marks, borderColor: muted, backgroundColor: muted, showLine: false, pointRadius: 4, order: 2 },
+      { data: [{ x: 5000, y: P(5000) }], borderColor: accent, backgroundColor: css('--surface'),
         borderWidth: 3, showLine: false, pointRadius: 7, order: 1 }
     ]},
     options: {
@@ -171,11 +206,11 @@ function buildChart() {
       scales: {
         x: { type: 'linear', min: 0, max: 10000,
           ticks: { color: soft, callback: v => (v / 1000) + 'k', font: { family: 'JetBrains Mono' } },
-          grid: { display: false }, border: { color: hair },
+          grid: { display: false }, border: { color: track },
           afterBuildTicks: a => { a.ticks = [0,2000,3000,4000,6000,8000,10000].map(v => ({ value: v })); } },
         y: { min: 0, max: 3100,
           ticks: { color: soft, callback: v => (v/1000).toFixed(1).replace('.',',') + 'k', font: { family: 'JetBrains Mono' } },
-          grid: { color: hair }, border: { display: false } }
+          grid: { color: track }, border: { display: false } }
       },
       plugins: { legend: { display: false }, tooltip: { enabled: false } }
     }
@@ -183,12 +218,20 @@ function buildChart() {
 }
 
 const s = document.getElementById('c');
+const chips = Array.from(document.querySelectorAll('.chip'));
+
+function syncChips() {
+  const val = String(+s.value);
+  chips.forEach(btn => btn.classList.toggle('is-active', btn.dataset.value === val));
+}
+
 function render(animateNum) {
   const C = +s.value, pv = P(C);
   document.getElementById('cv').textContent = zl(C);
   document.getElementById('pct').textContent = pc(rho(C));
   document.getElementById('er').textContent = zl(C - pv);
   if (chart) { chart.data.datasets[2].data = [{ x: C, y: pv }]; chart.update('none'); }
+  syncChips();
   const el = document.getElementById('p');
   if (animateNum && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     const t0 = performance.now(), dur = 500;
@@ -198,6 +241,10 @@ function render(animateNum) {
 }
 
 s.addEventListener('input', () => render(false));
+chips.forEach(btn => btn.addEventListener('click', () => {
+  s.value = btn.dataset.value;
+  render(true);
+}));
 window.addEventListener('load', () => { buildChart(); render(true); });
 matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (chart) { chart.destroy(); buildChart(); render(false); } });
 </script>
