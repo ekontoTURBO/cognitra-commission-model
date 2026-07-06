@@ -128,28 +128,28 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-soft);text-align:center}
 <div class="wrap">
   <span class="brandmark">Cognitra</span>
   <h1>Ile zarobisz, polecając komuś stronę?</h1>
-  <p class="lede">Znasz kogoś, kto szuka strony internetowej? Podaj cenę, jaką byście ustalili, a zobaczysz dokładnie, ile z niej trafi do Ciebie. Stawka zaczyna się od 50% przy niższych kwotach i łagodnie maleje do 29% przy 10 000 zł — im większa sprzedaż, tym wyższa prowizja, bez progów i niespodzianek.</p>
+  <p class="lede">Znasz kogoś, kto szuka strony internetowej? Podaj cenę, jaką byście ustalili, a zobaczysz dokładnie, ile z niej trafi do Ciebie. Stawka zaczyna się od 50% przy niższych kwotach i łagodnie maleje do 20% przy 10 000 zł — im większa sprzedaż, tym wyższa prowizja, bez progów i niespodzianek.</p>
 
   <div class="card">
     <div class="ctl-label">
       <span>Cena ustalona z klientem</span>
       <span class="price" id="cv">5 000 zł</span>
     </div>
-    <input type="range" id="c" min="800" max="10000" step="100" value="5000" aria-label="Cena ustalona z klientem">
+    <input type="range" id="c" min="0" max="10000" step="100" value="5000" aria-label="Cena ustalona z klientem">
 
     <div class="hero">
       <div class="hero-label">Twoja prowizja</div>
-      <div class="hero-num" id="p">1 860 zł</div>
+      <div class="hero-num" id="p">1 519 zł</div>
     </div>
 
     <div class="stats">
       <div class="stat">
         <div class="k">Twoja stawka</div>
-        <div class="v" id="pct">37,2%</div>
+        <div class="v" id="pct">30,4%</div>
       </div>
       <div class="stat agency">
         <div class="k">Zostaje w Cognitrze</div>
-        <div class="v" id="er">3 140 zł</div>
+        <div class="v" id="er">3 481 zł</div>
       </div>
     </div>
 
@@ -157,20 +157,20 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-soft);text-align:center}
   </div>
 
   <h2 class="section-h">Prowizja w zależności od ceny</h2>
-  <p class="section-sub">Punkty kontrolne: 2 000 zł (50%), 3 000 zł (45%) i 10 000 zł (29%) — kliknij przycisk, żeby ustawić suwak.</p>
+  <p class="section-sub">Punkty kontrolne: 1 500 zł (50%), 4 000 zł (35%) i 10 000 zł (20%) — kliknij przycisk, żeby ustawić suwak.</p>
   <div class="chart-box">
-    <canvas id="ch" role="img" aria-label="Rosnąca krzywa prowizji, od zera do 2900 zł przy cenie 10 000 zł. Stawka procentowa spada z 50% przez 45% do 29%, ale kwota prowizji cały czas rośnie wraz z ceną."></canvas>
+    <canvas id="ch" role="img" aria-label="Rosnąca krzywa prowizji, od zera do 2000 zł przy cenie 10 000 zł. Stawka procentowa spada z 50% przez 35% do 20%, ale kwota prowizji cały czas rośnie wraz z ceną."></canvas>
   </div>
 
   <div class="chips" role="group" aria-label="Szybkie ustawienia ceny">
-    <button type="button" class="chip" data-value="2000">2 000 zł <b>50%</b></button>
-    <button type="button" class="chip" data-value="3000">3 000 zł <b>45%</b></button>
-    <button type="button" class="chip" data-value="10000">10 000 zł <b>29%</b></button>
+    <button type="button" class="chip" data-value="1500">1 500 zł <b>50%</b></button>
+    <button type="button" class="chip" data-value="4000">4 000 zł <b>35%</b></button>
+    <button type="button" class="chip" data-value="10000">10 000 zł <b>20%</b></button>
   </div>
 
   <div class="formula">
-    P(C) <span class="op">=</span> 0,50 <span class="op">·</span> C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dla C ≤ 2 000<br>
-    P(C) <span class="op">=</span> C <span class="op">·</span> ( 0,29 <span class="op">+</span> 0,21 <span class="op">·</span> ((10000 − C) / 8000)² )&nbsp;&nbsp;dla 2 000 &lt; C ≤ 10 000
+    P(C) <span class="op">=</span> 0,50 <span class="op">·</span> C&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dla C ≤ 1 500<br>
+    P(C) <span class="op">=</span> C <span class="op">·</span> ( 0,20 <span class="op">+</span> 0,30 <span class="op">·</span> ((10000 − C) / 8500)² )&nbsp;&nbsp;dla 1 500 &lt; C ≤ 10 000
   </div>
 
   <footer>Wartości poglądowe, kwoty netto.</footer>
@@ -178,7 +178,7 @@ footer{margin-top:40px;font-size:12px;color:var(--ink-soft);text-align:center}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <script>
-const rho = C => C <= 2000 ? 0.5 : 0.29 + 0.21 * Math.pow((10000 - C) / 8000, 2);
+const rho = C => C <= 1500 ? 0.5 : 0.20 + 0.30 * Math.pow((10000 - C) / 8500, 2);
 const P   = C => rho(C) * C;
 const zl  = v => Math.round(v).toLocaleString('pl-PL') + ' zł';
 const pc  = v => (v * 100).toFixed(1).replace('.', ',') + '%';
@@ -187,7 +187,7 @@ const css = k => getComputedStyle(document.documentElement).getPropertyValue(k).
 
 const curve = [];
 for (let C = 0; C <= 10000; C += 100) curve.push({ x: C, y: P(C) });
-const marks = [{ x: 2000, y: 1000 }, { x: 3000, y: P(3000) }, { x: 10000, y: 2900 }];
+const marks = [{ x: 1500, y: 750 }, { x: 4000, y: P(4000) }, { x: 10000, y: 2000 }];
 
 let chart;
 function buildChart() {
@@ -207,8 +207,8 @@ function buildChart() {
         x: { type: 'linear', min: 0, max: 10000,
           ticks: { color: soft, callback: v => (v / 1000) + 'k', font: { family: 'JetBrains Mono' } },
           grid: { display: false }, border: { color: track },
-          afterBuildTicks: a => { a.ticks = [0,2000,3000,4000,6000,8000,10000].map(v => ({ value: v })); } },
-        y: { min: 0, max: 3100,
+          afterBuildTicks: a => { a.ticks = [0,1500,4000,6000,8000,10000].map(v => ({ value: v })); } },
+        y: { min: 0, max: 2200,
           ticks: { color: soft, callback: v => (v/1000).toFixed(1).replace('.',',') + 'k', font: { family: 'JetBrains Mono' } },
           grid: { color: track }, border: { display: false } }
       },
